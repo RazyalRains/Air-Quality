@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RiskLevel {
+  low
+  moderate
+  high
+}
+
+model Assessment {
+  id                 String    @id @default(cuid())
+  label              String?   @db.VarChar(120)
+  pm10               Float
+  so2                Float
+  no2                Float
+  co                 Float
+  o3                 Float
+  hour               Int
+  month              Int
+  nWindows           Int       @default(3)
+  nResults           Int       @default(5)
+  riskLevel          RiskLevel
+  probLow            Float
+  probModerate       Float
+  probHigh           Float
+  pollutionCluster   Int
+  pollutionProfile   String    @db.VarChar(80)
+  recommendedWindows Json
+  hourlyDetail       Json
+  similarMatches     Json
+  similarNote        String?
+  createdAt          DateTime  @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([riskLevel, createdAt(sort: Desc)])
+}
