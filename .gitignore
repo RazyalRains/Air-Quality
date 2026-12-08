@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+backend/dist/
+backend/src/generated/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
